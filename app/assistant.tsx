@@ -72,8 +72,8 @@ export const Assistant = () => {
               <div className="pointer-events-none absolute inset-0 z-0 opacity-60 md:opacity-100">
                 <BackgroundCircles variant="senary" />
               </div>
-              <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center gap-2 border-b border-border/60 bg-background/85 px-4 shadow-sm backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
-                <div className="text-sm font-medium text-foreground/80 md:text-base">
+              <header className="sticky top-0 z-10 flex h-14 md:h-16 shrink-0 items-center gap-2 border-b border-border/60 bg-background/85 px-3 md:px-4 shadow-sm backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
+                <div className="text-base md:text-sm font-medium text-foreground/80 md:text-base">
                   Instant Answers • Private & Fast
                 </div>
                 <div className="flex-1" />
