@@ -45,7 +45,7 @@ export const Thread: FC = () => {
             ["--thread-max-width" as string]: "min(56rem, 100%)",
           }}
         >
-          <ThreadPrimitive.Viewport className="aui-thread-viewport relative flex flex-1 flex-col overflow-x-auto overflow-y-scroll px-3 md:px-4">
+          <ThreadPrimitive.Viewport className="aui-thread-viewport relative flex flex-1 flex-col overflow-x-hidden overflow-y-scroll px-3 md:px-4">
             <ThreadPrimitive.If empty>
               <ThreadWelcome />
             </ThreadPrimitive.If>
@@ -115,8 +115,8 @@ const ThreadWelcome: FC = () => {
 
 const ThreadSuggestions: FC = () => {
   return (
-    <div className="aui-thread-welcome-suggestions -mt-1 md:-mt-2 grid w-full gap-2 md:gap-3 pb-3 md:pb-5 @md:grid-cols-2"
-    >
+    <div className="aui-thread-welcome-suggestions -mt-1 md:-mt-2 w-full pb-3 md:pb-5">
+      <div className="flex gap-2 overflow-x-auto md:grid md:@md:grid-cols-2 md:gap-3 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
       {[
         {
           title: "Draft an email",
@@ -154,7 +154,7 @@ const ThreadSuggestions: FC = () => {
           >
             <Button
               variant="ghost"
-              className="aui-thread-welcome-suggestion h-auto w-full flex-1 flex-wrap items-start justify-start gap-1 rounded-3xl border px-4 py-4 md:px-6 md:py-5 text-left text-sm md:text-base @md:flex-col dark:hover:bg-accent/60"
+              className="aui-thread-welcome-suggestion h-auto shrink-0 max-w-[85%] md:max-w-none flex-1 flex-wrap items-start justify-start gap-1 rounded-2xl md:rounded-3xl border px-4 py-4 md:px-6 md:py-5 text-left text-sm md:text-base @md:flex-col dark:hover:bg-accent/60"
               aria-label={suggestedAction.action}
             >
               <span className="aui-thread-welcome-suggestion-text-1 text-base md:text-lg font-semibold">
@@ -167,19 +167,22 @@ const ThreadSuggestions: FC = () => {
           </ThreadPrimitive.Suggestion>
         </m.div>
       ))}
+      </div>
     </div>
   );
 };
 
 const Composer: FC = () => {
   return (
-    <div className="aui-composer-wrapper sticky bottom-0 mx-auto -mt-2 flex w-full max-w-[var(--thread-max-width)] flex-col gap-4 overflow-visible rounded-t-3xl bg-background pb-4 md:pb-6">
+    <div className="aui-composer-wrapper sticky bottom-0 mx-auto -mt-2 flex w-full max-w-[var(--thread-max-width)] flex-col gap-3 md:gap-4 overflow-visible rounded-t-2xl md:rounded-t-3xl bg-background/95 backdrop-blur pb-3 md:pb-6">
       <ThreadScrollToBottom />
       <ComposerPrimitive.Root className="aui-composer-root relative flex w-full flex-col rounded-3xl border border-border bg-muted px-1 pt-2 shadow-[0_9px_9px_0px_rgba(0,0,0,0.01),0_2px_5px_0px_rgba(0,0,0,0.06)] dark:border-muted-foreground/15">
+      <div className="px-2 md:px-0">
         <ComposerAttachments />
+      </div>
         <ComposerPrimitive.Input
           placeholder="Send a message..."
-          className="aui-composer-input mb-1 max-h-44 min-h-20 w-full resize-none bg-transparent px-4 pt-2 pb-3 text-lg md:text-xl outline-none placeholder:text-muted-foreground focus:outline-primary"
+          className="aui-composer-input mb-1 max-h-44 min-h-20 w-full resize-none bg-transparent px-4 pt-2 pb-3 text-base md:text-lg outline-none placeholder:text-muted-foreground focus:outline-primary"
           rows={1}
           autoFocus
           aria-label="Message input"
@@ -192,7 +195,7 @@ const Composer: FC = () => {
 
 const ComposerAction: FC = () => {
   return (
-    <div className="aui-composer-action-wrapper relative mx-1 mt-2 mb-2 flex items-center justify-between">
+    <div className="aui-composer-action-wrapper relative mx-1 md:mx-1 mt-1.5 md:mt-2 mb-2 flex items-center justify-between">
       <ComposerAddAttachment />
 
       <ThreadPrimitive.If running={false}>
