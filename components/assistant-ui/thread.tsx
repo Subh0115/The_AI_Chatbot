@@ -45,7 +45,7 @@ export const Thread: FC = () => {
             ["--thread-max-width" as string]: "min(56rem, 100%)",
           }}
         >
-          <ThreadPrimitive.Viewport className="aui-thread-viewport relative flex flex-1 flex-col overflow-x-hidden overflow-y-scroll px-3 md:px-4">
+          <ThreadPrimitive.Viewport className="aui-thread-viewport relative flex flex-1 flex-col overflow-x-hidden overflow-y-scroll px-3 md:px-4 pb-24 md:pb-8">
             <ThreadPrimitive.If empty>
               <ThreadWelcome />
             </ThreadPrimitive.If>
@@ -116,7 +116,7 @@ const ThreadWelcome: FC = () => {
 const ThreadSuggestions: FC = () => {
   return (
     <div className="aui-thread-welcome-suggestions -mt-1 md:-mt-2 w-full pb-3 md:pb-5">
-      <div className="flex gap-2 overflow-x-auto md:grid md:@md:grid-cols-2 md:gap-3 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+      <div className="-mx-3 flex snap-x snap-mandatory gap-2 overflow-x-auto px-3 md:mx-0 md:grid md:snap-none md:@md:grid-cols-2 md:gap-3 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
       {[
         {
           title: "Draft an email",
@@ -154,7 +154,7 @@ const ThreadSuggestions: FC = () => {
           >
             <Button
               variant="ghost"
-              className="aui-thread-welcome-suggestion h-auto shrink-0 max-w-[85%] md:max-w-none flex-1 flex-wrap items-start justify-start gap-1 rounded-2xl md:rounded-3xl border px-4 py-4 md:px-6 md:py-5 text-left text-sm md:text-base @md:flex-col dark:hover:bg-accent/60"
+              className="aui-thread-welcome-suggestion h-auto shrink-0 basis-[85%] snap-start md:basis-auto md:shrink md:max-w-none flex-1 flex-wrap items-start justify-start gap-1 rounded-2xl md:rounded-3xl border px-4 py-4 md:px-6 md:py-5 text-left text-sm md:text-base @md:flex-col dark:hover:bg-accent/60"
               aria-label={suggestedAction.action}
             >
               <span className="aui-thread-welcome-suggestion-text-1 text-base md:text-lg font-semibold">
