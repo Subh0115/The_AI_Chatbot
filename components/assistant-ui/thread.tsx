@@ -93,7 +93,7 @@ const ThreadWelcome: FC = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
-            className="aui-thread-welcome-message-motion-1 text-2xl md:text-4xl font-semibold"
+            className="aui-thread-welcome-message-motion-1 text-2xl sm:text-3xl md:text-4xl font-semibold"
           >
             Hello there!
           </m.div>
@@ -102,7 +102,7 @@ const ThreadWelcome: FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
             transition={{ delay: 0.1 }}
-            className="aui-thread-welcome-message-motion-2 text-xl md:text-3xl text-muted-foreground/65"
+            className="aui-thread-welcome-message-motion-2 text-lg sm:text-xl md:text-3xl text-muted-foreground/65"
           >
             How can I help you today?
           </m.div>
@@ -116,7 +116,7 @@ const ThreadWelcome: FC = () => {
 const ThreadSuggestions: FC = () => {
   return (
     <div className="aui-thread-welcome-suggestions -mt-1 md:-mt-2 w-full pb-3 md:pb-5">
-      <div className="-mx-3 flex snap-x snap-mandatory gap-2 overflow-x-auto px-3 md:mx-0 md:grid md:snap-none md:@md:grid-cols-2 md:gap-3 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 md:grid-cols-2 md:gap-3">
       {[
         {
           title: "Draft an email",
@@ -154,7 +154,7 @@ const ThreadSuggestions: FC = () => {
           >
             <Button
               variant="ghost"
-              className="aui-thread-welcome-suggestion h-auto shrink-0 basis-[85%] snap-start md:basis-auto md:shrink md:max-w-none flex-1 flex-wrap items-start justify-start gap-1 rounded-2xl md:rounded-3xl border px-4 py-4 md:px-6 md:py-5 text-left text-sm md:text-base @md:flex-col dark:hover:bg-accent/60"
+              className="aui-thread-welcome-suggestion h-auto w-full flex-1 flex-wrap items-start justify-start gap-1 rounded-2xl md:rounded-3xl border px-3 py-2 md:px-6 md:py-5 text-left text-sm md:text-base @md:flex-col dark:hover:bg-accent/60"
               aria-label={suggestedAction.action}
             >
               <span className="aui-thread-welcome-suggestion-text-1 text-base md:text-lg font-semibold">
