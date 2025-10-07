@@ -118,13 +118,13 @@ export const AltMobileSidebar = ({
     <>
       <div
         className={cn(
-          "flex h-12 w-full flex-row items-center justify-between bg-neutral-100/80 px-4 py-3 backdrop-blur dark:bg-neutral-800/70 md:hidden",
+          "flex h-12 w-full flex-row items-center justify-between bg-neutral-100/80 px-3 py-2 backdrop-blur dark:bg-neutral-800/70 md:hidden",
         )}
-        {...props}
+      {...props}
       >
         <div className="z-20 flex w-full justify-end">
           <Menu
-            className="cursor-pointer text-neutral-800 dark:text-neutral-200"
+            className="cursor-pointer text-neutral-800 dark:text-neutral-200 size-6"
             onClick={() => setOpen(!open)}
           />
         </div>
