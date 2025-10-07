@@ -89,7 +89,7 @@ export const AltDesktopSidebar = ({
   return (
     <motion.div
       className={cn(
-        "hidden h-dvh w-[300px] flex-shrink-0 bg-neutral-100 px-4 py-4 dark:bg-neutral-800 md:flex md:flex-col",
+        "hidden h-dvh w-[300px] flex-shrink-0 bg-neutral-100/80 backdrop-blur md:bg-neutral-100 px-3 md:px-4 py-3 md:py-4 dark:bg-neutral-800/70 md:dark:bg-neutral-800 md:flex md:flex-col",
         className,
       )}
       animate={{
@@ -118,7 +118,7 @@ export const AltMobileSidebar = ({
     <>
       <div
         className={cn(
-          "flex h-10 w-full flex-row items-center justify-between bg-neutral-100 px-4 py-4 dark:bg-neutral-800 md:hidden",
+          "flex h-12 w-full flex-row items-center justify-between bg-neutral-100/80 px-4 py-3 backdrop-blur dark:bg-neutral-800/70 md:hidden",
         )}
         {...props}
       >

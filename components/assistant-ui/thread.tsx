@@ -93,7 +93,7 @@ const ThreadWelcome: FC = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
-            className="aui-thread-welcome-message-motion-1 text-5xl font-semibold"
+            className="aui-thread-welcome-message-motion-1 text-2xl md:text-4xl font-semibold"
           >
             Hello there!
           </m.div>
@@ -102,7 +102,7 @@ const ThreadWelcome: FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
             transition={{ delay: 0.1 }}
-            className="aui-thread-welcome-message-motion-2 text-4xl text-muted-foreground/65"
+            className="aui-thread-welcome-message-motion-2 text-xl md:text-3xl text-muted-foreground/65"
           >
             How can I help you today?
           </m.div>
@@ -115,7 +115,7 @@ const ThreadWelcome: FC = () => {
 
 const ThreadSuggestions: FC = () => {
   return (
-    <div className="aui-thread-welcome-suggestions -mt-2 grid w-full gap-2 pb-4 @md:grid-cols-2"
+    <div className="aui-thread-welcome-suggestions -mt-1 md:-mt-2 grid w-full gap-2 md:gap-3 pb-3 md:pb-5 @md:grid-cols-2"
     >
       {[
         {
@@ -154,13 +154,13 @@ const ThreadSuggestions: FC = () => {
           >
             <Button
               variant="ghost"
-              className="aui-thread-welcome-suggestion h-auto w-full flex-1 flex-wrap items-start justify-start gap-1 rounded-3xl border px-7 py-6 text-left text-lg @md:flex-col dark:hover:bg-accent/60"
+              className="aui-thread-welcome-suggestion h-auto w-full flex-1 flex-wrap items-start justify-start gap-1 rounded-3xl border px-4 py-4 md:px-6 md:py-5 text-left text-sm md:text-base @md:flex-col dark:hover:bg-accent/60"
               aria-label={suggestedAction.action}
             >
-              <span className="aui-thread-welcome-suggestion-text-1 text-xl font-semibold">
+              <span className="aui-thread-welcome-suggestion-text-1 text-base md:text-lg font-semibold">
                 {suggestedAction.title}
               </span>
-              <span className="aui-thread-welcome-suggestion-text-2 text-base text-muted-foreground">
+              <span className="aui-thread-welcome-suggestion-text-2 text-xs md:text-sm text-muted-foreground">
                 {suggestedAction.label}
               </span>
             </Button>
@@ -179,7 +179,7 @@ const Composer: FC = () => {
         <ComposerAttachments />
         <ComposerPrimitive.Input
           placeholder="Send a message..."
-          className="aui-composer-input mb-1 max-h-48 min-h-24 w-full resize-none bg-transparent px-5 pt-2.5 pb-3 text-xl outline-none placeholder:text-muted-foreground focus:outline-primary"
+          className="aui-composer-input mb-1 max-h-44 min-h-20 w-full resize-none bg-transparent px-4 pt-2 pb-3 text-lg md:text-xl outline-none placeholder:text-muted-foreground focus:outline-primary"
           rows={1}
           autoFocus
           aria-label="Message input"
